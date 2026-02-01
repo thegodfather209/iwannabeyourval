@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angel Valentine</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Rounded MT Bold', 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a0033 0%, #330033 50%, #1a0033 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            color: white;
+            padding: 20px;
+        }
+        
+        /* Night sky with stars */
+        #stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite alternate;
+        }
+        
+        .moon {
+            position: fixed;
+            top: 10%;
+            right: 10%;
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle at 30% 30%, #f9f3d5, #f0e0a0);
+            border-radius: 50%;
+            box-shadow: 0 0 30px #f0e0a0;
+            z-index: 2;
+        }
+        
+        .container {
+            width: 700px;
+            max-width: 95%;
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            position: relative;
+            z-index: 10;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+        }
+        
+        h1 {
+            color: #ffb3e6;
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(255, 179, 230, 0.7);
+            letter-spacing: 1px;
+        }
+        
+        .subtitle {
+            color: #d9b3ff;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+        
+        p {
+            color: #e6ccff;
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            line-height: 1.5;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Angel design */
+        .angel-container {
+            position: relative;
+            width: 180px;
+            height: 220px;
+            margin: 0 auto 25px;
+        }
+        
+        .angel {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 5;
+        }
+        
+        .angel-body {
+            position: absolute;
+            width: 90px;
+            height: 130px;
+            background: linear-gradient(to bottom, white, #f0f8ff);
+            border-radius: 50% 50% 40% 40%;
+            top: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .angel-wing {
+            position: absolute;
+            width: 100px;
+            height: 70px;
+            background: linear-gradient(to right, #f0f8ff, white, #f0f8ff);
+            border-radius: 50% 30% 30% 50%;
+            top: 70px;
+            animation: flap 2s infinite alternate;
+        }
+        
+        .angel-wing.left {
+            left: 5px;
+            transform: rotate(20deg);
+        }
+        
+        .angel-wing.right {
+            right: 5px;
+            transform: rotate(-20deg) scaleX(-1);
+        }
+        
+        .angel-halo {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #ffeb3b, #ff9800);
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 20px #ffeb3b;
+            animation: glow 3s infinite alternate;
+            z-index: 6;
+        }
+        
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 35px;
+            flex-wrap: wrap;
+            position: relative;
+            min-height: 120px;
+        }
+        
+        .valentine-btn {
+            padding: 18px 40px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 15;
+        }
+        
+        #yesBtn {
+            background: linear-gradient(to right, #ff66b2, #ff3385);
+            color: white;
+            border: 3px solid #ff0066;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        #yesBtn:hover {
+            transform: scale(1.08);
+            background: linear-gradient(to right, #ff3385, #ff0066);
+            box-shadow: 0 10px 20px rgba(255, 0, 102, 0.4);
+        }
+        
+        #noBtn {
+            background: linear-gradient(to right, #9966cc, #663399);
+            color: white;
+            border: 3px solid #5a2d8c;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            position: absolute;
+            transition: left 0.5s ease, top 0.5s ease;
+        }
+        
+        .message {
+            margin-top: 25px;
+            font-size: 1.5rem;
+            color: #ffb3e6;
+            font-weight: bold;
+            min-height: 50px;
+            padding: 12px;
+            opacity: 0;
+            transition: opacity 0.5s;
+            text-shadow: 0 0 8px rgba(255, 179, 230, 0.6);
+        }
+        
+        .message.show {
+            opacity: 1;
+        }
+        
+        /* Balloons */
+        .balloon {
+            position: fixed;
+            width: 50px;
+            height: 70px;
+            border-radius: 50%;
+            z-index: 3;
+            animation: float 12s infinite ease-in-out;
+            box-shadow: inset -8px -8px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .balloon:before {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .balloon:nth-child(1) {
+            background: radial-gradient(circle at 30% 30%, #ff66b2, #ff0066);
+            top: 8%;
+            left: 8%;
+            animation-delay: 0s;
+        }
+        
+        .balloon:nth-child(2) {
+            background: radial-gradient(circle at 30% 30%, #9966ff, #6600cc);
+            top: 12%;
+            right: 8%;
+            animation-delay: 1s;
+            width: 60px;
+            height: 80px;
+        }
+        
+        .balloon:nth-child(3) {
+            background: radial-gradient(circle at 30% 30%, #ffcc66, #ff9933);
+            bottom: 15%;
+            left: 6%;
+            animation-delay: 2s;
+            width: 45px;
+            height: 65px;
+        }
+        
+        .balloon:nth-child(4) {
+            background: radial-gradient(circle at 30% 30%, #66ffcc, #00cc99);
+            bottom: 8%;
+            right: 12%;
+            animation-delay: 3s;
+        }
+        
+        /* Love arrows shot by angel */
+        .love-arrow {
+            position: fixed;
+            color: #ff66b2;
+            font-size: 2rem;
+            z-index: 4;
+            animation: shootArrow 10s linear infinite;
+            text-shadow: 0 0 8px rgba(255, 102, 178, 0.8);
+        }
+        
+        /* Falling hearts */
+        .heart {
+            position: fixed;
+            color: #ff66b2;
+            font-size: 1.3rem;
+            z-index: 2;
+            animation: fall 15s linear infinite;
+            opacity: 0.7;
+        }
+        
+        /* Celebration hearts */
+        .celebration-heart {
+            position: fixed;
+            color: #ff66b2;
+            font-size: 1.8rem;
+            z-index: 20;
+            animation: celebrate 2s ease-out forwards;
+            opacity: 0;
+        }
+        
+        /* Animations */
+        @keyframes twinkle {
+            0% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+        
+        @keyframes flap {
+            0% { transform: rotate(20deg); }
+            100% { transform: rotate(30deg); }
+        }
+        
+        @keyframes glow {
+            0% { box-shadow: 0 0 15px #ffeb3b; }
+            100% { box-shadow: 0 0 30px #ffeb3b, 0 0 45px #ff9800; }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(5deg); }
+        }
+        
+        @keyframes shootArrow {
+            0% {
+                left: -50px;
+                top: 50%;
+                opacity: 0;
+                transform: rotate(45deg);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                left: calc(100% + 50px);
+                top: 30%;
+                opacity: 0;
+                transform: rotate(45deg);
+            }
+        }
+        
+        @keyframes fall {
+            0% {
+                top: -5%;
+                opacity: 0;
+                transform: translateX(0) rotate(0deg);
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                top: 105%;
+                opacity: 0;
+                transform: translateX(80px) rotate(360deg);
+            }
+        }
+        
+        @keyframes celebrate {
+            0% {
+                opacity: 0;
+                transform: translateY(0) scale(0.5);
+            }
+            50% {
+                opacity: 1;
+                transform: translateY(-80px) scale(1.2);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-160px) scale(0.5);
+            }
+        }
+        
+        /* Medium size adjustments */
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px 20px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            p {
+                font-size: 1.1rem;
+            }
+            
+            .valentine-btn {
+                padding: 15px 30px;
+                font-size: 1.3rem;
+            }
+            
+            .buttons-container {
+                gap: 20px;
+                min-height: 100px;
+            }
+            
+            .angel-container {
+                width: 150px;
+                height: 180px;
+            }
+            
+            .message {
+                font-size: 1.3rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .buttons-container {
+                flex-direction: column;
+                align-items: center;
+                min-height: 180px;
+            }
+            
+            #noBtn {
+                position: relative;
+                left: 0 !important;
+                top: 0 !important;
+                margin-top: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Night sky with stars -->
+    <div class="moon"></div>
+    <div id="stars"></div>
+    
+    <!-- Balloons -->
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    
+    <!-- Love arrows -->
+    <div class="love-arrow"><i class="fas fa-heart"></i></div>
+    <div class="love-arrow"><i class="fas fa-heart"></i></div>
+    
+    <!-- Main content -->
+    <div class="container">
+        <h1>Will You Be My Valentine?</h1>
+        <div class="subtitle">An angel's love awaits your answer</div>
+        
+        <div class="angel-container">
+            <div class="angel">
+                <div class="angel-wing left"></div>
+                <div class="angel-wing right"></div>
+                <div class="angel-body"></div>
+                <div class="angel-halo"></div>
+            </div>
+        </div>
+        
+        <p>My guardian angel whispered your name in my dreams. Every beat of my heart calls out for you. Will you make my world complete and be my Valentine?</p>
+        
+        <div class="buttons-container" id="buttonsContainer">
+            <button id="yesBtn" class="valentine-btn">YES! <i class="fas fa-heart"></i></button>
+            <button id="noBtn" class="valentine-btn">NO</button>
+        </div>
+        
+        <div id="message" class="message"></div>
+    </div>
+
+    <script>
+        // Get DOM elements
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const message = document.getElementById('message');
+        const buttonsContainer = document.getElementById('buttonsContainer');
+        const starsContainer = document.getElementById('stars');
+        const angelHalo = document.querySelector('.angel-halo');
+        
+        // Array of romantic pleas for the "NO" button
+        const romanticPleas = [
+            "Are you sure?",
+            "Think again!",
+            "My heart will break!",
+            "Pretty please?",
+            "Give me a chance!",
+            "I'll be so sad!",
+            "You're my angel!",
+            "Don't break my heart!",
+            "I'll make you happy!",
+            "Say yes!",
+            "Pretty please with hearts?",
+            "I'm on my knees!",
+            "You're my dream!",
+            "My love is true!",
+            "I'll cherish you!"
+        ];
+        
+        let pleaIndex = 0;
+        let isMobile = window.innerWidth <= 480;
+        
+        // Create stars for the night sky
+        function createStars() {
+            for (let i = 0; i < 120; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                star.style.width = `${Math.random() * 3 + 1}px`;
+                star.style.height = star.style.width;
+                star.style.left = `${Math.random() * 100}vw`;
+                star.style.top = `${Math.random() * 100}vh`;
+                star.style.animationDuration = `${Math.random() * 3 + 2}s`;
+                star.style.animationDelay = `${Math.random() * 5}s`;
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        // Create falling hearts
+        function createFallingHearts() {
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '<i class="fas fa-heart"></i>';
+                heart.style.left = `${Math.random() * 100}vw`;
+                heart.style.animationDuration = `${Math.random() * 10 + 10}s`;
+                heart.style.animationDelay = `${Math.random() * 10}s`;
+                heart.style.fontSize = `${Math.random() * 15 + 12}px`;
+                heart.style.color = `hsl(${Math.random() * 30 + 330}, 100%, 70%)`;
+                document.body.appendChild(heart);
+            }
+        }
+        
+        // Move the "No" button randomly
+        function moveNoButton() {
+            if (isMobile) return; // Don't move on mobile, just change text
+            
+            const containerRect = buttonsContainer.getBoundingClientRect();
+            const buttonRect = noBtn.getBoundingClientRect();
+            
+            // Calculate available space
+            const maxX = containerRect.width - buttonRect.width - 10;
+            const maxY = containerRect.height - buttonRect.height - 10;
+            
+            // Generate random position within the container
+            let randomX = Math.random() * maxX;
+            let randomY = Math.random() * maxY;
+            
+            // Ensure the button stays within the container
+            randomX = Math.max(0, Math.min(randomX, maxX));
+            randomY = Math.max(0, Math.min(randomY, maxY));
+            
+            // Apply the new position
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+            
+            // Change the button text to a romantic plea
+            changeNoButtonText();
+        }
+        
+        // Change the text of the "NO" button
+        function changeNoButtonText() {
+            noBtn.innerHTML = romanticPleas[pleaIndex] + (pleaIndex % 3 === 0 ? ' <i class="fas fa-heart-broken"></i>' : ' <i class="fas fa-heart"></i>');
+            pleaIndex = (pleaIndex + 1) % romanticPleas.length;
+        }
+        
+        // Create love arrows shot by the angel
+        function createLoveArrows() {
+            const arrows = document.querySelectorAll('.love-arrow');
+            arrows.forEach((arrow, index) => {
+                arrow.style.top = `${Math.random() * 60 + 20}%`;
+                arrow.style.animationDuration = `${Math.random() * 7 + 8}s`;
+                arrow.style.animationDelay = `${index * 3}s`;
+                arrow.style.color = `hsl(${Math.random() * 30 + 330}, 100%, 70%)`;
+                arrow.style.fontSize = `${Math.random() * 10 + 25}px`;
+            });
+        }
+        
+        // Show messages when "Yes" button is clicked
+        const romanticMessages = [
+            "You've made me the happiest angel in heaven! 💖",
+            "My heart is soaring with joy! 🥰",
+            "This is a dream come true! 💕",
+            "I'll love you for all eternity! 🌹",
+            "Our love story is just beginning! 💑",
+            "You're my answered prayer! 🙏",
+            "My angel wings are fluttering with happiness! 👼"
+        ];
+        
+        let messageIndex = 0;
+        
+        // Event listeners
+        yesBtn.addEventListener('click', function() {
+            // Show a romantic message
+            message.textContent = romanticMessages[messageIndex];
+            message.classList.add('show');
+            
+            // Cycle through messages
+            messageIndex = (messageIndex + 1) % romanticMessages.length;
+            
+            // Add celebration effects
+            createCelebrationHearts();
+            intensifyHaloGlow();
+            
+            // Play a happy sound (if we had one)
+            // For now, we'll just log to console
+            console.log("Celebration! User said YES!");
+        });
+        
+        // Move the "No" button when hovered or clicked
+        noBtn.addEventListener('mouseover', function() {
+            if (!isMobile) moveNoButton();
+        });
+        
+        noBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            if (isMobile) {
+                changeNoButtonText();
+            } else {
+                moveNoButton();
+            }
+        });
+        
+        noBtn.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            if (isMobile) {
+                changeNoButtonText();
+            } else {
+                moveNoButton();
+            }
+        });
+        
+        // Create celebration hearts when "Yes" is clicked
+        function createCelebrationHearts() {
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('celebration-heart');
+                    heart.innerHTML = '<i class="fas fa-heart"></i>';
+                    heart.style.left = `${Math.random() * 100}vw`;
+                    heart.style.color = `hsl(${Math.random() * 30 + 330}, 100%, 70%)`;
+                    heart.style.fontSize = `${Math.random() * 20 + 20}px`;
+                    
+                    document.body.appendChild(heart);
+                    
+                    // Remove heart after animation completes
+                    setTimeout(() => {
+                        if (heart.parentNode) {
+                            heart.parentNode.removeChild(heart);
+                        }
+                    }, 2000);
+                }, i * 100);
+            }
+        }
+        
+        // Make the angel's halo glow brighter during celebration
+        function intensifyHaloGlow() {
+            angelHalo.style.animation = 'glow 0.5s infinite alternate';
+            setTimeout(() => {
+                angelHalo.style.animation = 'glow 3s infinite alternate';
+            }, 3000);
+        }
+        
+        // Initialize the page
+        window.addEventListener('DOMContentLoaded', function() {
+            createStars();
+            createFallingHearts();
+            createLoveArrows();
+            
+            // Check if mobile
+            isMobile = window.innerWidth <= 480;
+            
+            // Start moving the "No" button periodically (every 4 seconds)
+            if (!isMobile) {
+                setInterval(moveNoButton, 4000);
+            }
+            
+            // Show initial message after a delay
+            setTimeout(() => {
+                message.textContent = "My angel heart is waiting for your answer... 💘";
+                message.classList.add('show');
+            }, 1000);
+            
+            // Initialize the "No" button with a random position or text
+            if (isMobile) {
+                changeNoButtonText();
+            } else {
+                moveNoButton();
+            }
+        });
+        
+        // Handle window resize
+        window.addEventListener('resize', function() {
+            isMobile = window.innerWidth <= 480;
+            if (isMobile) {
+                noBtn.style.left = '0';
+                noBtn.style.top = '0';
+            }
+        });
+    </script>
+</body>
+</html>
